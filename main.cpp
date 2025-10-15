@@ -28,15 +28,13 @@ int main(void)
         if (!(PIND & (1 << BUTTON_PIN)))
         {
             _delay_ms(20);                   // Debounce
-            if (!(PIND & (1 << BUTTON_PIN))) // Double check protoze pri napajeni MCU pravdepodobne trva nez se nastavi
-                                             // pull-up rezistor a mode se pri zapnuti zvysi o 1
+            if (!(PIND & (1 << BUTTON_PIN))) // Double check protoze pri napajeni MCU pravdepodobne trva nez se nastavi pull-up rezistor a mode se pri zapnuti zvysi o 1
             {
                 mode++;
                 if (mode > 3)
                     mode = 0;
                 save_mode(mode);
-                while (!(PIND & (1 << BUTTON_PIN)))
-                    ;
+                while (!(PIND & (1 << BUTTON_PIN)));
                 _delay_ms(20);
             }
         }
@@ -64,3 +62,4 @@ int main(void)
         }
     }
 }
+
